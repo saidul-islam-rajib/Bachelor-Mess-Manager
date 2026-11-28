@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - 'agents/**'
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
+  pull_request:
+    branches:
+      - develop
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run lint
+      - name: Run check scripts
+        run: |
+          for f in scripts/check-*.js; do
+            echo "::group::$f"
+            node "$f"
+            echo "::endgroup::"
+          done
+
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build .
+
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Detect mobile app
+        id: detect
+        run: |
+          if [ -f mobile/package-lock.json ]; then echo "present=true" >> "$GITHUB_OUTPUT"; else echo "present=false" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-node@v4
+        if: steps.detect.outputs.present == 'true'
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - name: Install
+        if: steps.detect.outputs.present == 'true'
+        working-directory: mobile
+        run: npm ci --no-audit --no-fund
+      - name: Typecheck
+        if: steps.detect.outputs.present == 'true'
+        working-directory: mobile
+        run: npx tsc --noEmit
+      - name: Lint
+        if: steps.detect.outputs.present == 'true'
+        working-directory: mobile
+        run: npx eslint .
+      - name: Test
+        if: steps.detect.outputs.present == 'true'
+        working-directory: mobile
+        run: npx jest --ci
+      - name: Doctor
+        if: steps.detect.outputs.present == 'true'
+        working-directory: mobile
+        run: npx expo-doctor
+      - name: Bundle
+        if: steps.detect.outputs.present == 'true'
+        working-directory: mobile
+        run: npx expo export --platform ios --platform android --output-dir dist
