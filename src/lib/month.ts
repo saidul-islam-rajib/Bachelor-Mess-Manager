@@ -111,6 +111,20 @@ export function shiftDayKey(dayKey: string, days: number): string {
   return utcDateToDay(new Date(dayToUtcDate(dayKey).getTime() + days * MS_PER_DAY));
 }
 
+export function memberWindowDays(
+  joinedAt: Date,
+  leftAt: Date | null,
+  windowStart: Date,
+  windowEnd: Date
+): { overlaps: boolean; activeDays: number } {
+  const startMs = windowStart.getTime();
+  const joinMs = dayToUtcDate(zonedDayKey(joinedAt)).getTime();
+  const leaveMs = leftAt ? dayToUtcDate(zonedDayKey(leftAt)).getTime() + MS_PER_DAY : Infinity;
+  const spanStart = Math.max(joinMs, startMs);
+  const spanEnd = Math.min(leaveMs, windowEnd.getTime());
+  return { overlaps: joinMs < windowEnd.getTime() && leaveMs > startMs, activeDays: Math.max(0, Math.round((spanEnd - spanStart) / MS_PER_DAY)) };
+}
+
 export function round2(n: number): number {
   return Math.round((n + Number.EPSILON) * 100) / 100;
 }
