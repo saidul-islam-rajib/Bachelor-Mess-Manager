@@ -4,6 +4,11 @@ on:
   push:
     branches:
       - develop
+    paths-ignore:
+      - "mobile/**"
+      - "docs/**"
+      - "**/*.md"
+      - ".claude/**"
   workflow_dispatch:
 
 concurrency:
@@ -12,6 +17,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/develop'
     runs-on: [self-hosted, bachelor-point]
     timeout-minutes: 30
 

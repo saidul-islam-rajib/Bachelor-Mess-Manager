@@ -8,6 +8,7 @@ public/uploads
 .git
 .gitignore
 .github
+.claude
 
 .env
 .env.*

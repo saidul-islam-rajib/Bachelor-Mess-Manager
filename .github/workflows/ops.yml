@@ -25,6 +25,7 @@ concurrency:
 
 jobs:
   ops:
+    if: github.ref == 'refs/heads/develop'
     runs-on: [self-hosted, bachelor-point]
     timeout-minutes: 10
     steps:
