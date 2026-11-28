@@ -2,6 +2,30 @@
 
 Written by `qa` each time overall progress passes another 10%. Newest first.
 
+## 2026-11-28: 80% (73/88 done)
+
+### architect
+- Finished: none since last report. In progress: none. Blocked: none.
+
+### fixer
+- Finished: F25 (CI workflow), F29 (Dhaka-day membership window), F49/F50 (client logs, money tracing).
+- In progress: F26 next (CI is red until the deploy guards land). Blocked: none.
+
+### android
+- Finished: D5 (settlement and members pass). In progress: none. Blocked: D6, D7 wait on I18, I19.
+
+### ios
+- Finished: I16 (profile). In progress: none. Blocked: I18 waits on F45, I19 on F46.
+
+### qa
+- Merged F25, F29; typecheck, lint, allocation 39/39, member-window 8/8 pass; check-workflows 16/18 (the two fails are F26). Ruled on F11/F28: block writes in closed months.
+
+### Try on the iPhone now
+Follow `docs/mobile-on-iphone.md`: Home, Meals, Money, Mess, and More > Notifications and Profile.
+
+### Owner decisions
+F35: should removing a member with an unsettled due be blocked? Not done yet.
+
 ## 2026-11-27: 70% (64/88 done)
 
 ### architect

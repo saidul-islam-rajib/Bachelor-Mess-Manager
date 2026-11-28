@@ -2,7 +2,7 @@
 
 Rules are in `PROTOCOL.md`.
 
-Last progress report: 70%
+Last progress report: 80%
 
 ## Tasks
 
