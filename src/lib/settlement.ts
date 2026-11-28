@@ -2,7 +2,7 @@ import { traced } from '@/lib/log';
 import { prisma } from '@/lib/prisma';
 import { cached } from '@/lib/cache';
 import { BILL_TYPE_FILTER, GENERAL_PAYMENT_TYPE, MEAL_RATE_MODES, PAYMENT_STATUS } from '@/lib/constants';
-import { dayToUtcDate, parseMonth, previousMonthKey, round2, todayKey, utcDateToDay } from '@/lib/month';
+import { dayToUtcDate, memberWindowDays, parseMonth, previousMonthKey, round2, todayKey, utcDateToDay } from '@/lib/month';
 import { syncPlansForMonth } from '@/lib/meal-plan';
 import { allocateMealCosts } from '@/lib/meal-cost';
 
@@ -125,10 +125,6 @@ export function settlementStatus(totalCostPaisa: number, creditPaisa: number, du
   return creditPaisa > 0 ? PAYMENT_STATUS.PARTIAL : PAYMENT_STATUS.PENDING;
 }
 
-function daySpan(start: Date, end: Date): number {
-  return Math.max(0, Math.round((end.getTime() - start.getTime()) / 86_400_000));
-}
-
 function daySpanKeys(start: Date, end: Date): string[] {
   const keys: string[] = [];
   for (let t = start.getTime(); t < end.getTime(); t += 86_400_000) {
@@ -232,8 +228,8 @@ async function buildSettlementUncached(
       prisma.membership.findMany({
         where: {
           groupId,
-          joinedAt: { lt: windowEnd },
-          OR: [{ isActive: true }, { leftAt: null }, { leftAt: { gte: start } }]
+          joinedAt: { lt: new Date(windowEnd.getTime() + 86_400_000) },
+          OR: [{ isActive: true }, { leftAt: null }, { leftAt: { gte: new Date(start.getTime() - 86_400_000) } }]
         },
         include: { user: { select: { id: true, name: true, email: true } } },
         orderBy: { joinedAt: 'asc' }
@@ -275,8 +271,10 @@ async function buildSettlementUncached(
       })
     ]);
 
+  const membershipsInWindow = memberships.filter((m) => memberWindowDays(m.joinedAt, m.isActive ? null : m.leftAt, start, windowEnd).overlaps);
+
   const roster = new Map<string, { id: string; name: string; email: string; joinedAt: Date; leftAt: Date | null; isActive: boolean }>();
-  for (const m of memberships) {
+  for (const m of membershipsInWindow) {
     const existing = roster.get(m.userId);
     if (existing) {
       if (m.joinedAt < existing.joinedAt) existing.joinedAt = m.joinedAt;
@@ -421,7 +419,6 @@ async function buildSettlementUncached(
     bucket.set(type, (bucket.get(type) ?? 0) + paisa);
   }
 
-  const now = new Date();
   const members: SettlementMember[] = memberIds.map((id, index) => {
     const person = roster.get(id)!;
     const carryInPaisa = toPaisa(carryIn.get(id) ?? 0);
@@ -434,8 +431,7 @@ async function buildSettlementUncached(
     const creditPaisa = bazarPaidPaisa + cashPaidPaisa;
     const duePaisa = totalCostPaisa - creditPaisa;
 
-    const spanStart = person.joinedAt > start ? person.joinedAt : start;
-    const spanEnd = person.leftAt && person.leftAt < windowEnd ? person.leftAt : windowEnd > now ? now : windowEnd;
+    const { activeDays } = memberWindowDays(person.joinedAt, person.leftAt, start, windowEnd);
 
     return {
       id,
@@ -462,7 +458,7 @@ async function buildSettlementUncached(
       joinedAt: person.joinedAt.toISOString(),
       leftAt: person.leftAt ? person.leftAt.toISOString() : null,
       isActive: person.isActive,
-      activeDays: daySpan(spanStart, spanEnd)
+      activeDays
     };
   });
 
