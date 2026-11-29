@@ -40,6 +40,14 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
     return forbidden(res, GROUP_CLOSED_MESSAGE);
   }
 
+  const isMonthClosed = async (monthKey: string) =>
+    Boolean(
+      await prisma.monthClosing.findFirst({
+        where: { groupId: payment.groupId, monthKey, reopenedAt: null },
+        select: { id: true }
+      })
+    );
+
   const settleCaches = () => {
     invalidatePrefix(billsListGroupPrefix(payment.groupId));
     invalidatePrefix(advancesKey(payment.groupId));
@@ -52,6 +60,13 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
     }
 
     const { amount, date } = req.body as { amount?: number; date?: string };
+    const storedMonth = payment.dueDate.toISOString().slice(0, 7);
+    if (
+      (await isMonthClosed(storedMonth)) ||
+      (typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date) && (await isMonthClosed(date.slice(0, 7))))
+    ) {
+      return badRequest(res, strings.errors.paymentMonthClosed);
+    }
     const updated = await updatePaymentDetails({
       paymentId,
       groupId: payment.groupId,
@@ -70,6 +85,10 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (hard) {
     if (!hasPermission(sessionUser, PERMISSIONS.PAYMENT_RECORD)) {
       return forbidden(res, strings.errors.permissionDenied);
+    }
+
+    if (await isMonthClosed(payment.dueDate.toISOString().slice(0, 7))) {
+      return badRequest(res, strings.errors.paymentMonthClosed);
     }
 
     const deleted = await hardDeletePayment({ paymentId, groupId: payment.groupId });
