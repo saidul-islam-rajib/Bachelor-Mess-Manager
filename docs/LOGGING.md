@@ -26,3 +26,11 @@ Every API request, lib call and client failure is written as one JSON line to st
     sudo k3s kubectl -n bachelor-point logs -f -l app=bachelor-point --prefix --max-log-requests 10
 
 Check: `node scripts/check-logging.js`.
+
+## Filtering
+
+`scripts/log-view.js` reads the stream on stdin, passes non-JSON lines through, and prints one compact line per entry. Filters: `--level warn`, `--rid <id>`, `--uid <id>`, `--src ios|android|web|api|cron`, `--event <prefix>`.
+
+    docker compose logs -f app | node scripts/log-view.js --level warn
+
+`docker-compose.yml` rotates the `app` and `cron` logs (`json-file`, 10 MB, 5 files) and sets `LOG_LEVEL` from the environment (default `info`). The k8s app deployments set `LOG_LEVEL` to `info`.

@@ -54,6 +54,8 @@ spec:
           env:
             - name: DEPLOY_COLOR
               value: green
+            - name: LOG_LEVEL
+              value: info
             - name: POD_NAME
               valueFrom:
                 fieldRef:
