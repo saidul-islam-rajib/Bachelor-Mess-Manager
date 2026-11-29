@@ -111,6 +111,12 @@ export function shiftDayKey(dayKey: string, days: number): string {
   return utcDateToDay(new Date(dayToUtcDate(dayKey).getTime() + days * MS_PER_DAY));
 }
 
+export function stayDaysBetween(joinedAt: Date, end: Date): number {
+  const joinMs = dayToUtcDate(zonedDayKey(joinedAt)).getTime();
+  const endMs = dayToUtcDate(zonedDayKey(end)).getTime();
+  return Math.max(0, Math.round((endMs - joinMs) / MS_PER_DAY) + 1);
+}
+
 export function memberWindowDays(
   joinedAt: Date,
   leftAt: Date | null,
