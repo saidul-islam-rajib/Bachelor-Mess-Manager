@@ -5,6 +5,7 @@ import { SESSION_USER_CACHE_PREFIX } from '@/lib/cache-keys';
 import { GROUP_STATUS, USER_ROLES, USER_STATUS } from '@/lib/constants';
 import { strings } from '@/lib/i18n';
 import { traced } from '@/lib/log';
+import { stayDaysBetween } from '@/lib/month';
 
 export const MAX_GROUPS_PER_SUPERVISOR = groupConfig.maxGroupsPerSupervisor;
 
@@ -187,11 +188,8 @@ export function isGroupWritable(group: { status: string } | null): boolean {
   return group?.status === GROUP_STATUS.ACTIVE;
 }
 
-const MILLISECONDS_PER_DAY = 86_400_000;
-
 export function stayDays(joinedAt: Date, leftAt: Date | null): number {
-  const end = leftAt ?? new Date();
-  return Math.max(0, Math.floor((end.getTime() - joinedAt.getTime()) / MILLISECONDS_PER_DAY));
+  return stayDaysBetween(joinedAt, leftAt ?? new Date());
 }
 
 export const canJoinGroup = traced('canJoinGroup', canJoinGroupImpl);
