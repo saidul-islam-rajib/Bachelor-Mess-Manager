@@ -118,7 +118,7 @@ export function buildCollectionState(
       share: 0,
       paid: fromPaisa(paidPaisa),
       outstanding: 0,
-      advance: fromPaisa(paidPaisa),
+      advance: fromPaisa(Math.max(0, paidPaisa)),
       status: PAYMENT_STATUS.PAID,
       isShare: false,
       collections: rowsByUser.get(row.userId) ?? []
