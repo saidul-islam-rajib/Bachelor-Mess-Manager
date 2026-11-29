@@ -93,7 +93,13 @@ function run() {
     ['/api/profile', ['src', 'pages', 'api', 'profile.ts'], ['patch']],
     ['/api/settings', ['src', 'pages', 'api', 'settings', 'index.ts'], ['get']],
     ['/api/users/{id}/profile', ['src', 'pages', 'api', 'users', '[id]', 'profile.ts'], ['get']],
-    ['/api/role-requests', ['src', 'pages', 'api', 'role-requests', 'index.ts'], ['get', 'post']]
+    ['/api/role-requests', ['src', 'pages', 'api', 'role-requests', 'index.ts'], ['get', 'post']],
+    ['/api/users', ['src', 'pages', 'api', 'users', 'index.ts'], ['get']],
+    ['/api/users/{id}', ['src', 'pages', 'api', 'users', '[id].ts'], ['patch', 'delete']],
+    ['/api/users/{id}/permissions', ['src', 'pages', 'api', 'users', '[id]', 'permissions.ts'], ['get', 'put']],
+    ['/api/role-requests/{id}', ['src', 'pages', 'api', 'role-requests', '[id].ts'], ['patch']],
+    ['/api/admin/supervisor-limits', ['src', 'pages', 'api', 'admin', 'supervisor-limits.ts'], ['get']],
+    ['/api/groups/{id}', ['src', 'pages', 'api', 'groups', '[id].ts'], ['patch']]
   ]) {
     const ops = (spec.paths && spec.paths[apiPath]) || {};
     const src = read(...file);
@@ -127,6 +133,14 @@ function run() {
   check('ProfilePatchRequest offers password and currentPassword', Boolean(profilePatch && profilePatch.properties.password && profilePatch.properties.currentPassword));
   const roleRequests = spec.components && spec.components.schemas && spec.components.schemas.RoleRequestsList;
   check('RoleRequestsList lists requests, canReview and policy', Boolean(roleRequests && ['requests', 'canReview', 'policy'].every((k) => roleRequests.required.includes(k))));
+  const adminUsers = spec.components && spec.components.schemas && spec.components.schemas.AdminUsersList;
+  check('AdminUsersList lists users, meta and facets', Boolean(adminUsers && ['users', 'meta', 'facets'].every((k) => adminUsers.required.includes(k))));
+  const userPerms = spec.components && spec.components.schemas && spec.components.schemas.UserPermissions;
+  check('UserPermissions lists catalog, overrides and effective', Boolean(userPerms && ['catalog', 'rolePermissions', 'overrides', 'effective'].every((k) => userPerms.required.includes(k))));
+  const limits = spec.components && spec.components.schemas && spec.components.schemas.SupervisorLimits;
+  check('SupervisorLimits lists siteMax, groups and meta', Boolean(limits && ['siteMax', 'groups', 'meta'].every((k) => limits.required.includes(k))));
+  const decision = spec.components && spec.components.schemas && spec.components.schemas.RoleRequestDecision;
+  check('RoleRequestDecision requires approve', Boolean(decision && decision.required.includes('approve')));
   const meals = spec.components && spec.components.schemas && spec.components.schemas.MealsMonth;
   check('MealsMonth lists entries, editWindow and pendingChanges', Boolean(meals && ['entries', 'editWindow', 'pendingChanges'].every((k) => meals.required.includes(k))));
   const dash = spec.components && spec.components.schemas && spec.components.schemas.MemberDashboard;
