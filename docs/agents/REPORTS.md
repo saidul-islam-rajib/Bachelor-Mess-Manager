@@ -2,6 +2,30 @@
 
 Written by `qa` each time overall progress passes another 10%. Newest first.
 
+## 2026-11-29: 90% (81/88 done)
+
+### architect
+- Finished: none since last report. In progress: none. Blocked: none.
+
+### fixer
+- Finished: F30 (stay days count Dhaka calendar days, inclusive of join day), F31 (round2 symmetric for negative amounts).
+- In progress: F45-F47 todo. Blocked: none.
+
+### android
+- Finished: none since last report. In progress: none. Blocked: D6, D7 wait on I18, I19.
+
+### ios
+- Finished: none since last report. In progress: none. Blocked: I18 waits on F45, I19 on F46.
+
+### qa
+- Merged F30, F31; typecheck, lint, allocation 39/39, stay-days 4/4, round2-sign 13/13 pass. F31 changes money rounding only for negative values (round2(-1.005): -1 to -1.01), agreed.
+
+### Try on the iPhone now
+Follow `docs/mobile-on-iphone.md`: Home, Meals, Money, Mess, and More > Notifications and Profile.
+
+### Owner decisions
+F35: should removing a member with an unsettled due be blocked? Not done yet.
+
 ## 2026-11-28: 80% (73/88 done)
 
 ### architect
