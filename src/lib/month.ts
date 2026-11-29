@@ -126,7 +126,12 @@ export function memberWindowDays(
 }
 
 export function round2(n: number): number {
-  return Math.round((n + Number.EPSILON) * 100) / 100;
+  const rounded = Math.round((Math.abs(n) + Number.EPSILON) * 100) / 100;
+  return n < 0 && rounded !== 0 ? -rounded : rounded;
+}
+
+export function toPaisa(n: number): number {
+  return Math.round(round2(n) * 100);
 }
 
 export function monthOptions(

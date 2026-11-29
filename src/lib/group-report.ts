@@ -1,4 +1,5 @@
 import { PAYMENT_STATUS } from '@/lib/constants';
+import { toPaisa } from '@/lib/month';
 import { buildSettlement, settlementStatus, type Settlement, type SettlementGroup } from '@/lib/settlement';
 
 export type ReportMember = {
@@ -55,7 +56,7 @@ export type GroupReport = {
 };
 
 export function paymentState(cost: number, settled: number): string {
-  return settlementStatus(Math.round(cost * 100), Math.round(settled * 100), Math.round((cost - settled) * 100));
+  return settlementStatus(toPaisa(cost), toPaisa(settled), toPaisa(cost - settled));
 }
 
 export { PAYMENT_STATUS };
