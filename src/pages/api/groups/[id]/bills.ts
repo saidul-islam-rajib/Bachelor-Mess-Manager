@@ -9,6 +9,7 @@ import { computeShares, isBillType } from '@/lib/bills';
 import { categoryLabels, isValidBillType, listCategories } from '@/lib/expense-categories';
 import { dayToUtcDate, parseMonth, round2, utcDateToDay } from '@/lib/month';
 import { recordExpenseCreated } from '@/lib/expense-history';
+import { isMonthClosed } from '@/lib/closings';
 import { GROUP_CLOSED_MESSAGE, isGroupWritable } from '@/lib/groups';
 import { hasPermission, PERMISSIONS } from '@/lib/permissions';
 import { strings } from '@/lib/i18n';
@@ -194,6 +195,10 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
       if (typeof payerId !== 'string' || !(await isGroupMember(groupId, payerId))) {
         return badRequest(res, 'The person who paid must be a member of this group.');
       }
+    }
+
+    if (await isMonthClosed(groupId, date.slice(0, 7))) {
+      return badRequest(res, strings.errors.billMonthClosed);
     }
 
     const billDate = dayToUtcDate(date);

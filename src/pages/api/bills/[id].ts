@@ -10,6 +10,7 @@ import { recordExpenseDeleted, recordExpenseUpdated } from '@/lib/expense-histor
 import { clearPayerCredit, syncPayerCredit } from '@/lib/bill-collections';
 import { hasPermission, PERMISSIONS } from '@/lib/permissions';
 import { strings } from '@/lib/i18n';
+import { isMonthClosed } from '@/lib/closings';
 import { GROUP_CLOSED_MESSAGE, isGroupWritable } from '@/lib/groups';
 import { refundAdvanceForBill } from '@/lib/advances';
 import { withAudit } from '@/lib/with-audit';
@@ -47,6 +48,10 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 
   if (!isGroupWritable(bill.group)) {
     return forbidden(res, GROUP_CLOSED_MESSAGE);
+  }
+
+  if (await isMonthClosed(bill.groupId, utcDateToDay(bill.date).slice(0, 7))) {
+    return badRequest(res, strings.errors.billMonthClosed);
   }
 
   if (req.method === 'DELETE') {
@@ -96,6 +101,9 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (date !== undefined) {
     if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
       return badRequest(res, 'A valid date (YYYY-MM-DD) is required.');
+    }
+    if (await isMonthClosed(bill.groupId, date.slice(0, 7))) {
+      return badRequest(res, strings.errors.billMonthClosed);
     }
     data.date = dayToUtcDate(date);
   }

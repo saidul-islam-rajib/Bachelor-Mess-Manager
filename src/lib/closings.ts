@@ -6,6 +6,14 @@ import { notifyGroup } from '@/lib/notifications';
 import { ROUTES } from '@/lib/routes';
 import { dayToUtcDate, nextMonthKey, parseMonth, utcDateToDay } from '@/lib/month';
 
+export async function isMonthClosed(groupId: string, monthKey: string): Promise<boolean> {
+  const closing = await prisma.monthClosing.findFirst({
+    where: { groupId, monthKey, reopenedAt: null },
+    select: { id: true }
+  });
+  return closing !== null;
+}
+
 export type CloseResult =
   | { ok: true; closingId: string; lines: number; carriedForward: number }
   | { ok: false; error: string };
