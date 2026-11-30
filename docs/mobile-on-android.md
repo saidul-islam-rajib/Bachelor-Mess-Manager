@@ -43,6 +43,12 @@ The Bachelor Point app is one Expo codebase for iPhone and Android (ADR-001). Th
 - Settlement amounts and balances come from the API as shown on iPhone; nothing is recomputed on the device.
 - The hardware back button on the Mess tab goes back to the previous tab, then leaves the app; no handler is added.
 
+## Notifications, profile and admin on Android
+
+- `NotificationsScreen.android.tsx`, `ProfileScreen.android.tsx` and `AdminScreen.android.tsx` in `mobile/src/features/<feature>/` wrap the shared screens and set a dark status bar, like the other screens. The routes in `(app)/` (owned by ios) import them without an extension, so Metro picks these files on Android.
+- The hardware back button on these stack screens returns to the previous screen, then leaves the app; no handler is added.
+- Push notification registration and the Android channel come later (board tasks I19 and D7).
+
 ## Not checked in the sandbox
 
 The sandbox has no Android SDK or phone, so on-device behaviour is tested by the owner. Agents run only the typecheck, lint and jest checks of ADR-003.
