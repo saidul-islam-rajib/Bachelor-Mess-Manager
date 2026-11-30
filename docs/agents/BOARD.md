@@ -95,7 +95,7 @@ Last progress report: 90%
 | I18 | ios | P2 | done | I16,F45 | Per ADR-005: `features/admin` in More: users, role request approvals, permissions, supervisor limits | agents/ios/I18-admin | Merged by qa, checks pass: mobile tsc, eslint, jest 68/68; permissions in I21 |
 | I19 | ios | P2 | done | F46,I15 | Per ADR-006: `expo-notifications`, `EXPO_PROJECT_ID` in `app.config.ts`, register after sign-in, unregister on sign out, tap opens `data.link`; re-read SDK 58 notifications docs first | agents/ios/I19-push | Merged by qa (squashed, trailers dropped), checks pass: mobile tsc, eslint, jest 77/77, check-mobile-push 40/40; device test by owner |
 | I20 | ios | P0 | done | F49 | Per ADR-008: `mobile/src/core/log/` buffer and flush to `/api/logs`, `x-request-id` and `api.call`/`api.fail` in `client.ts`, global error handler, React Query caches, root error boundary | agents/ios/I20-mobile-logging | Merged by qa, checks pass: mobile tsc, eslint, jest 60/60 |
-| I21 | ios | P2 | todo | I18 | Per ADR-005: permission overrides screen in `features/admin` (`GET`/`PUT /api/users/{id}/permissions`) | | Split from I18 |
+| I21 | ios | P2 | review | I18 | Per ADR-005: permission overrides screen in `features/admin` (`GET`/`PUT /api/users/{id}/permissions`) | agents/ios/I21-permission-overrides | PermissionsPanel in Users; mobile tsc, eslint, jest 78/78 pass |
 | Q1 | qa | P1 | done | | Turn `requirements.md` and `docs/*.md` into an acceptance checklist at `docs/agents/ACCEPTANCE.md`, and add rows for any gaps | | Checklist written; gaps already covered by F5-F18, no new rows |
 
 ## Messages
