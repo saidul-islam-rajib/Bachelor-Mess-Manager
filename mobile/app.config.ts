@@ -14,6 +14,7 @@ const config: ExpoConfig = {
   experiments: { typedRoutes: true },
   extra: {
     apiUrl: process.env.MESS_API_URL ?? 'http://localhost:3000',
+    eas: { projectId: process.env.EXPO_PROJECT_ID || undefined },
   },
 };
 

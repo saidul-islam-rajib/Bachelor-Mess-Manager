@@ -69,6 +69,16 @@ Scan the QR code with the iPhone camera and open it in Expo Go. If the phone can
 
 The app signs in through `POST /api/mobile/v1/auth/login` and sends the returned token as a bearer header on later requests. The token is kept in the iPhone's secure storage.
 
+## Push notifications (optional)
+
+Remote push works in Expo Go on the iPhone with a free Expo account and no Apple account.
+
+1. In the `mobile` folder run `npx eas-cli login`, then `npx eas-cli init`. It prints a project ID.
+2. Set it before starting the app: `$env:EXPO_PROJECT_ID = "<project id>"`.
+3. Start the app as above and sign in. Allow notifications when iOS asks.
+
+Without `EXPO_PROJECT_ID` the app skips push quietly and the Notifications list still works. Android in Expo Go cannot receive remote push; it needs a development or store build.
+
 ## If something fails
 
 | Symptom | Check |

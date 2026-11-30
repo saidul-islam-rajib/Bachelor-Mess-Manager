@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { loadSavedServer, setToken, setUnauthorizedHandler } from '@/core/api/client';
 import { storage, STORAGE_KEYS } from '@/core/storage';
+import { unregisterPush } from '@/core/push';
 import * as authApi from '@/features/auth/api';
 import type { SessionUser } from '@/features/auth/schemas';
 
@@ -56,6 +57,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const signOut = useCallback(async () => {
+    await unregisterPush();
     try {
       await authApi.logout();
     } catch {
