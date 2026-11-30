@@ -21,6 +21,11 @@ export function MoreScreen() {
       <Pressable accessibilityRole="button" style={styles.button} onPress={() => router.push('/(app)/profile')}>
         <Text style={styles.buttonText}>{en.more.profile}</Text>
       </Pressable>
+      {user?.role === 'ADMIN' ? (
+        <Pressable accessibilityRole="button" style={styles.button} onPress={() => router.push('/(app)/admin')}>
+          <Text style={styles.buttonText}>{en.more.admin}</Text>
+        </Pressable>
+      ) : null}
       <Pressable accessibilityRole="button" style={styles.button} onPress={() => void signOut()}>
         <Text style={styles.buttonText}>{en.more.signOut}</Text>
       </Pressable>
