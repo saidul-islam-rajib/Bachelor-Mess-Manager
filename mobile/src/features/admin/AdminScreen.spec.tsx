@@ -86,6 +86,37 @@ describe('AdminScreen', () => {
     });
   });
 
+  it('saves a permission override', async () => {
+    const perms = {
+      user: { id: 'u2', name: 'Rafi', email: 'r@x.com', role: 'MEMBER', status: 'APPROVED' },
+      catalog: [{ code: 'bill.manage', name: 'Manage bills', description: 'Edit bills', category: 'Bills' }],
+      rolePermissions: [],
+      overrides: [],
+      effective: [],
+    };
+    const spy = jest.spyOn(globalThis, 'fetch').mockImplementation((input, init) => {
+      const url = String(input);
+      if (url.endsWith('/api/users/u2/permissions') && init?.method === 'PUT') {
+        return ok({ ...perms, overrides: [{ permissionCode: 'bill.manage', effect: 'ALLOW' }], effective: ['bill.manage'] });
+      }
+      if (url.endsWith('/api/users/u2/permissions')) return ok(perms);
+      if (url.includes('/api/users?')) {
+        return ok({ users: [{ id: 'u2', name: 'Rafi', email: 'r@x.com', role: 'MEMBER', status: 'APPROVED', phone: null, groups: [], supervisedGroups: [] }], meta });
+      }
+      if (url.includes('/api/role-requests')) return ok({ requests: [], meta, pendingCount: 0, canReview: true });
+      return ok({}, 404);
+    });
+    await renderScreen();
+    await fireEvent.press(await screen.findByText(en.admin.users));
+    await fireEvent.press(await screen.findByText(en.admin.permissions));
+    await fireEvent.press(await screen.findByLabelText(`Manage bills ${en.admin.permissionAllow}`));
+    await fireEvent.press(screen.getByText(en.admin.savePermissions));
+    await waitFor(() => {
+      const call = spy.mock.calls.find(([u, i]) => String(u).endsWith('/api/users/u2/permissions') && i?.method === 'PUT');
+      expect(JSON.parse(String(call?.[1]?.body))).toEqual({ overrides: { 'bill.manage': 'ALLOW' } });
+    });
+  });
+
   it('turns away non-admins without calling the API', async () => {
     mockRole.current = 'MEMBER';
     const spy = jest.spyOn(globalThis, 'fetch').mockImplementation(() => ok({}, 404));
