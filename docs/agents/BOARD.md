@@ -92,9 +92,10 @@ Last progress report: 90%
 | I15 | ios | P1 | done | I6,F43 | Per ADR-005: `features/notifications` in More: list, mark read, unread badge, refresh on focus | agents/ios/I15-notifications | Merged by qa, checks pass: mobile tsc, eslint, jest 60/60 with I20 |
 | I16 | ios | P1 | done | I15,F44 | Per ADR-005: `features/profile`: profile edit, notification settings, role request | agents/ios/I16-profile | Merged by qa, checks pass: profile screen under More: edit name/phone/theme, change password, role requests, site info; mobile tsc, eslint, jest 63/63. Not built: image upload, notification settings (no contract endpoint; fixer to add if wanted) |
 | I17 | ios | P1 | done | I6 | Per ADR-005: supervisor and admin shapes of `features/dashboard`, replacing the not-yet-supported note | agents/ios/I17-dashboard-roles | Merged by qa, checks pass: mobile tsc, eslint, jest 24/24; supervisor + admin dashboards |
-| I18 | ios | P2 | todo | I16,F45 | Per ADR-005: `features/admin` in More: users, role request approvals, permissions, supervisor limits | | |
+| I18 | ios | P2 | review | I16,F45 | Per ADR-005: `features/admin` in More: users, role request approvals, permissions, supervisor limits | agents/ios/I18-admin | Role requests, users (approve, role), supervisor caps; mobile tsc, eslint, jest 68/68. Permissions split to I21 |
 | I19 | ios | P2 | todo | F46,I15 | Per ADR-006: `expo-notifications`, `EXPO_PROJECT_ID` in `app.config.ts`, register after sign-in, unregister on sign out, tap opens `data.link`; re-read SDK 58 notifications docs first | | |
 | I20 | ios | P0 | done | F49 | Per ADR-008: `mobile/src/core/log/` buffer and flush to `/api/logs`, `x-request-id` and `api.call`/`api.fail` in `client.ts`, global error handler, React Query caches, root error boundary | agents/ios/I20-mobile-logging | Merged by qa, checks pass: mobile tsc, eslint, jest 60/60 |
+| I21 | ios | P2 | todo | I18 | Per ADR-005: permission overrides screen in `features/admin` (`GET`/`PUT /api/users/{id}/permissions`) | | Split from I18 |
 | Q1 | qa | P1 | done | | Turn `requirements.md` and `docs/*.md` into an acceptance checklist at `docs/agents/ACCEPTANCE.md`, and add rows for any gaps | | Checklist written; gaps already covered by F5-F18, no new rows |
 
 ## Messages
