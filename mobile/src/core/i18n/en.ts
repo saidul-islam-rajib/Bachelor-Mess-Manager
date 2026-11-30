@@ -297,6 +297,9 @@ export const en = {
     confirmRemoveCo: 'Remove {name} as co-supervisor?',
     updated: 'Members updated.',
   },
+  push: {
+    channel: 'Mess updates',
+  },
   more: {
     signedInAs: 'Signed in as {name}',
     signOut: 'Sign out',
