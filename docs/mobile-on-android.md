@@ -47,7 +47,7 @@ The Bachelor Point app is one Expo codebase for iPhone and Android (ADR-001). Th
 
 - `NotificationsScreen.android.tsx`, `ProfileScreen.android.tsx` and `AdminScreen.android.tsx` in `mobile/src/features/<feature>/` wrap the shared screens and set a dark status bar, like the other screens. The routes in `(app)/` (owned by ios) import them without an extension, so Metro picks these files on Android.
 - The hardware back button on these stack screens returns to the previous screen, then leaves the app; no handler is added.
-- Push notification registration and the Android channel come later (board tasks I19 and D7).
+- `src/core/push/channel.android.ts` creates the `default` notification channel (name from `en.push.channel`) before the push permission is asked. Remote push is skipped inside Expo Go on Android (Expo Go has no remote push since SDK 53), so Android members receive push only from a development or store build.
 
 ## Not checked in the sandbox
 
