@@ -2,6 +2,29 @@
 
 Written by `qa` each time overall progress passes another 10%. Newest first.
 
+## 2026-11-30: 100% (89/89 done)
+
+### architect
+- Finished: none since last report. In progress: none. Blocked: none.
+
+### fixer
+- Finished: none since last report. In progress: none. Blocked: none.
+
+### android
+- Finished: D7 (default notification channel spec and doc). In progress: none. Blocked: none.
+
+### ios
+- Finished: I21 (admin permission overrides screen). In progress: none. Blocked: none.
+
+### qa
+- Merged D7 and I21; root typecheck, lint, allocation 39/39, mobile tsc, eslint, jest 79/79 pass (jest flaked once on a cold cache, passed on rerun).
+
+### Try on the iPhone now
+Follow `docs/mobile-on-iphone.md`: More > Admin > a user > Permissions to set allow/deny overrides.
+
+### Owner decisions
+F35: should removing a member with an unsettled due be blocked? Not done yet. `agents/integration` passes every check and is ready to squash-merge into `develop`.
+
 ## 2026-11-29: 90% (81/88 done)
 
 ### architect

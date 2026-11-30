@@ -2,7 +2,7 @@
 
 Rules are in `PROTOCOL.md`.
 
-Last progress report: 90%
+Last progress report: 100%
 
 ## Tasks
 
@@ -74,7 +74,7 @@ Last progress report: 90%
 | D4 | android | P1 | done | D3,I12 | Android pass on bazar, bills, payments; ADR-003 checks | agents/android/D4-bazar-bills-payments | Merged by qa, checks pass: mobile tsc, eslint, jest 49/49; D5 waits on I14 |
 | D5 | android | P1 | done | D4,I14 | Android pass on settlement and members; ADR-003 checks | agents/android/D5-settlement-members | Merged by qa, checks pass: settlement and members Android status bar wrappers + doc; mobile tsc, eslint, jest 55/55 (one flaky run passed on rerun); expo-doctor fails on network only |
 | D6 | android | P2 | done | D5,I18 | Android pass on notifications, profile, admin; ADR-003 checks | agents/android/D6-notifications-profile-admin | Merged by qa, checks pass: mobile tsc, eslint, jest 77/77 |
-| D7 | android | P2 | review | I19,D6 | Per ADR-006: `default` notification channel in an `*.android.ts` file, skip registration in Expo Go on Android; ADR-003 checks | agents/android/D7-notification-channel | channel.android.ts and Expo Go skip already from I19; added channel spec and doc. mobile tsc, eslint, jest 78/78 |
+| D7 | android | P2 | done | I19,D6 | Per ADR-006: `default` notification channel in an `*.android.ts` file, skip registration in Expo Go on Android; ADR-003 checks | agents/android/D7-notification-channel | Merged by qa, checks pass: mobile tsc, eslint, jest 79/79 |
 | I1 | ios | P0 | done | A1,A2,A3 | Scaffold the iOS app per ADR-001 and ADR-003, with sign-in against the API | agents/ios/I1-mobile-scaffold | Merged by qa, checks pass: mobile tsc, eslint, jest; D1 can follow as Android pass; I2 unblocked |
 | I2 | ios | P0 | done | I1 | Write `docs/mobile-on-iphone.md`: the owner's steps to run the backend on the laptop and open the app on the iPhone in Expo Go, and keep it true as the app changes| agents/ios/I2-iphone-doc | Merged by qa: iPhone run guide checked against ADR-001 and the mobile app |
 | I3 | ios | P0 | done | I1 | Per ADR-002: on a 401 `src/core/api/client.ts` calls `POST /api/mobile/v1/auth/refresh` once, stores the new token, retries the request, and only then calls `onUnauthorized`; never refresh the refresh or login call. Jest tests with mocked fetch for success, failed refresh, and concurrent 401s sharing one refresh | agents/ios/I3-refresh-on-401 | Merged by qa, checks pass: mobile tsc, eslint, jest 9/9 |
@@ -95,8 +95,9 @@ Last progress report: 90%
 | I18 | ios | P2 | done | I16,F45 | Per ADR-005: `features/admin` in More: users, role request approvals, permissions, supervisor limits | agents/ios/I18-admin | Merged by qa, checks pass: mobile tsc, eslint, jest 68/68; permissions in I21 |
 | I19 | ios | P2 | done | F46,I15 | Per ADR-006: `expo-notifications`, `EXPO_PROJECT_ID` in `app.config.ts`, register after sign-in, unregister on sign out, tap opens `data.link`; re-read SDK 58 notifications docs first | agents/ios/I19-push | Merged by qa (squashed, trailers dropped), checks pass: mobile tsc, eslint, jest 77/77, check-mobile-push 40/40; device test by owner |
 | I20 | ios | P0 | done | F49 | Per ADR-008: `mobile/src/core/log/` buffer and flush to `/api/logs`, `x-request-id` and `api.call`/`api.fail` in `client.ts`, global error handler, React Query caches, root error boundary | agents/ios/I20-mobile-logging | Merged by qa, checks pass: mobile tsc, eslint, jest 60/60 |
-| I21 | ios | P2 | review | I18 | Per ADR-005: permission overrides screen in `features/admin` (`GET`/`PUT /api/users/{id}/permissions`) | agents/ios/I21-permission-overrides | PermissionsPanel in Users; mobile tsc, eslint, jest 78/78 pass |
+| I21 | ios | P2 | done | I18 | Per ADR-005: permission overrides screen in `features/admin` (`GET`/`PUT /api/users/{id}/permissions`) | agents/ios/I21-permission-overrides | Merged by qa, checks pass: mobile tsc, eslint, jest 79/79 |
 | Q1 | qa | P1 | done | | Turn `requirements.md` and `docs/*.md` into an acceptance checklist at `docs/agents/ACCEPTANCE.md`, and add rows for any gaps | | Checklist written; gaps already covered by F5-F18, no new rows |
 
 ## Messages
+- qa -> owner: all 89 board tasks done; agents/integration passes every check and is ready to squash-merge into develop. Open decision: block removing a member with an unsettled due (F35)?
 - owner -> fixer (F37-F44): do the mobile contract rows F37 to F44 in order before the other P1 bugs. Each one unblocks an ios screen and an android pass. Then go back to the bugs.
