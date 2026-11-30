@@ -58,6 +58,25 @@ export const supervisorLimitsSchema = z.object({
 
 export const groupPatchedSchema = z.object({ group: z.object({}).passthrough() });
 
+const permUser = z.object({ id: z.string(), name: z.string(), email: z.string(), role: z.string(), status: z.string() });
+const permOverride = z.object({ permissionCode: z.string(), effect: z.enum(['ALLOW', 'DENY']) });
+
+export const userPermissionsSchema = z.object({
+  user: permUser,
+  catalog: z.array(z.object({ code: z.string(), name: z.string(), description: z.string(), category: z.string() })),
+  rolePermissions: z.array(z.string()),
+  overrides: z.array(permOverride),
+  effective: z.array(z.string()),
+});
+
+export const userPermissionsSavedSchema = z.object({
+  user: permUser,
+  rolePermissions: z.array(z.string()),
+  overrides: z.array(permOverride),
+  effective: z.array(z.string()),
+});
+
+export type Effect = 'ALLOW' | 'DENY';
 export type AdminUser = z.infer<typeof adminUserSchema>;
 export type AdminRoleRequest = z.infer<typeof adminRoleRequestSchema>;
 export type LimitGroup = z.infer<typeof supervisorLimitsSchema>['groups'][number];

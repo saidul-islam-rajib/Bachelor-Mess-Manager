@@ -16,6 +16,7 @@ import {
   patchUser,
   setGroupCap,
 } from './api';
+import { PermissionsPanel } from './PermissionsPanel';
 import type { AdminUser, LimitGroup, Role, UserStatus } from './schemas';
 
 type Section = 'requests' | 'users' | 'limits';
@@ -61,6 +62,7 @@ function Requests({ onError }: { onError: (m: string | null) => void }) {
 }
 
 function UserCard({ u, self, onChange, busy }: { u: AdminUser; self: boolean; onChange: (b: { role?: Role; status?: UserStatus }) => void; busy: boolean }) {
+  const [open, setOpen] = useState(false);
   return (
     <View style={styles.card}>
       <Text style={styles.title}>{u.name}</Text>
@@ -81,6 +83,12 @@ function UserCard({ u, self, onChange, busy }: { u: AdminUser; self: boolean; on
           ) : null}
         </View>
       )}
+      {self || u.status !== 'APPROVED' ? null : (
+        <View style={styles.row}>
+          <Button label={en.admin.permissions} onPress={() => setOpen(!open)} />
+        </View>
+      )}
+      {open ? <PermissionsPanel userId={u.id} name={u.name} onClose={() => setOpen(false)} /> : null}
     </View>
   );
 }

@@ -5,7 +5,10 @@ import {
   groupPatchedSchema,
   roleDecisionSchema,
   supervisorLimitsSchema,
+  userPermissionsSavedSchema,
+  userPermissionsSchema,
   userPatchedSchema,
+  type Effect,
   type Role,
   type UserStatus,
 } from './schemas';
@@ -29,3 +32,10 @@ export const fetchLimits = () => request('/api/admin/supervisor-limits?pageSize=
 
 export const setGroupCap = (groupId: string, maxSupervisors: number | null) =>
   request(`/api/groups/${groupId}`, groupPatchedSchema, { method: 'PATCH', body: { maxSupervisors } });
+
+export const permissionsKey = (id: string) => ['admin', 'permissions', id] as const;
+
+export const fetchPermissions = (id: string) => request(`/api/users/${id}/permissions`, userPermissionsSchema);
+
+export const savePermissions = (id: string, overrides: Record<string, Effect | null>) =>
+  request(`/api/users/${id}/permissions`, userPermissionsSavedSchema, { method: 'PUT', body: { overrides } });
