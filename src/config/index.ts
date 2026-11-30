@@ -347,7 +347,8 @@ export const bazarReminderConfig = {
 export const pushConfig = {
   publicKey: readOptionalString('VAPID_PUBLIC_KEY'),
   privateKey: readOptionalString('VAPID_PRIVATE_KEY'),
-  subject: readString('VAPID_SUBJECT', `mailto:${authorConfig.email}`)
+  subject: readString('VAPID_SUBJECT', `mailto:${authorConfig.email}`),
+  expoAccessToken: readOptionalString('EXPO_ACCESS_TOKEN')
 } as const;
 
 const LOG_LEVELS = ['debug', 'info', 'warn', 'error'] as const;

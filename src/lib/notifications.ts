@@ -7,6 +7,7 @@ import { buildPageMeta, type PageMeta } from '@/lib/query';
 import { NOTIFICATION_TYPES, USER_ROLES, type NotificationType } from '@/lib/constants';
 import { isNotificationEnabled } from '@/lib/settings-service';
 import { escapeHtml } from '@/lib/xss';
+import { sendExpoPushToUsers } from '@/lib/expo-push';
 
 const MAX_RECIPIENTS = 10;
 const EXCERPT_LENGTH = 160;
@@ -213,6 +214,13 @@ export function notificationEmail(recipientName: string, input: NotificationInpu
   return { to: '', subject: input.title, text, html };
 }
 
+const PUSH_BODY_LENGTH = 180;
+
+function pushBody(excerpt?: string | null): string {
+  const clean = trimExcerpt(excerpt) ?? '';
+  return clean.length > PUSH_BODY_LENGTH ? `${clean.slice(0, PUSH_BODY_LENGTH - 1)}…` : clean;
+}
+
 function absoluteUrl(link: string): string | null {
   if (/^https?:\/\//i.test(link)) return link;
   const base = (process.env.APP_URL ?? process.env.NEXT_PUBLIC_APP_URL ?? '').replace(/\/$/, '');
@@ -270,6 +278,16 @@ export async function notifyUsers(
     input
   );
   if (options.email !== false) deliverEmails(recipients, input);
+  if (count > 0) {
+    void sendExpoPushToUsers(
+      recipients.map((recipient) => recipient.id),
+      {
+        title: input.title,
+        body: pushBody(input.excerpt),
+        data: { link: input.link, type: input.type, groupId: input.groupId ?? null }
+      }
+    );
+  }
   return count;
 }
 
